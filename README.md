@@ -51,7 +51,7 @@ The following authentication types are supported:
 
 `client-cert`: (Optional) The client cert needed for authorization.
 
-`password`: (Optional) Password for clientcert.
+`password`: (Optional) Password for clientcert. It is recommended to pass it from a [GitHub secret](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions) rather than as plain text.
 
 `disable-cert-val`: (Optional) Property to disable certificate validation when using curl. Default: false
 
@@ -68,12 +68,12 @@ jobs:
       uses: actions/checkout@v4
 
     - name: Sign sample file
-          uses: signserver-signing-action@vx.x.x
-          with:
-            endpoint: http://localhost:80/signserver
-            file-path: $GITHUB_WORKSPACE/input-file
-            worker-name: PlainSigner
-            output-file-name: signed-file
+      uses: Keyfactor/signserver-signing-action@vx.x.x
+      with:
+        endpoint: http://localhost:80/signserver
+        file-path: $GITHUB_WORKSPACE/input-file
+        worker-name: PlainSigner
+        output-file-name: signed-file
 ```
 
 ## Community Support
